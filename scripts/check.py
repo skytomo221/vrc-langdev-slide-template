@@ -49,6 +49,8 @@ def main():
                 shutil.copy2(source, package / name)
         for source in [*sorted((ROOT / "tests").glob("*.typ")), *sorted((ROOT / "examples").glob("*.typ"))]:
             run(source.stem, "compile", "--package-path", packages, "--root", ROOT, source, BUILD / (source.stem + ".pdf"))
+        run("strong-no-marker", "compile", "--package-path", packages, "--root", ROOT,
+            "--input", "marker=false", ROOT / "tests/strong-marker.typ", BUILD / "strong-no-marker.pdf")
         counters = run("closing-counter-query", "eval", "--package-path", packages, "--root", ROOT,
             "--in", ROOT / "tests/closing-counts.typ", "query(<count-test>).map(it => it.value)")
         (BUILD / "closing-counts.json").write_text(counters, encoding="utf-8")

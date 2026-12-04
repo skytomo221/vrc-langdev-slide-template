@@ -1,4 +1,4 @@
-#import "colors.typ": syntax-theme
+#import "colors.typ": syntax-theme, brand
 #let fonts = (
   // Official desktop OTF family, then Google Fonts' family name.
   // Missing-family warnings remain visible; fallback does not conceal missing LINE Seed.
@@ -6,6 +6,24 @@
   code: ("JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", "Noto Sans JP"),
 )
 #let weights = (display: 800, title: 700, body: 400, strong: 700, current: 800, total: 700)
+// Internal strong style: paint only; padding must not affect text layout.
+#let strong-style = (fill: brand.yellow, padding: .04em, weight: weights.strong)
+#let marked-strong(body) = context {
+  set text(weight: strong-style.weight)
+  // LINE Seed's nominal descender is shorter than its actual g/p/q/y glyphs.
+  // Include glyph bounds as well as font metrics, without changing line layout.
+  let sample = [Agjpqy日本語]
+  let top = calc.max(
+    measure(text(top-edge: "ascender", bottom-edge: "baseline", sample)).height,
+    measure(text(top-edge: "bounds", bottom-edge: "baseline", sample)).height)
+  let bottom = calc.max(
+    measure(text(top-edge: "baseline", bottom-edge: "descender", sample)).height,
+    measure(text(top-edge: "baseline", bottom-edge: "bounds", sample)).height)
+  highlight(fill: strong-style.fill, stroke: none, radius: 0pt,
+    top-edge: top + strong-style.padding,
+    bottom-edge: -bottom - strong-style.padding,
+    extent: strong-style.padding, body)
+}
 // Physical Touying canvas: 841.89 x 473.56 pt for 16:9.
 #let sizes = (title: 38pt, section: 38pt, slide: 28pt, body: 23pt,
   code: 18pt, caption: 16pt, footer: 13pt)
@@ -15,7 +33,8 @@
   set list(indent: 1em, body-indent: .5em, spacing: .35em)
   set enum(indent: 1.2em, body-indent: .4em, spacing: .35em)
   set table(stroke: .8pt + self.colors.border, inset: .35em)
-  show strong: set text(weight: weights.strong)
+  // Render the body, not the strong element, to avoid its additive weight.
+  show strong: it => marked-strong(it.body)
   show figure.caption: set text(size: sizes.caption, fill: self.colors.secondary)
   show footnote.entry: set text(size: sizes.footer)
   set heading(numbering: "1.1")
@@ -29,3 +48,4 @@
     { set text(size: sizes.code); set par(leading: .4em); it })
   body
 }
+
