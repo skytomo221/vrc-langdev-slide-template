@@ -1,4 +1,4 @@
-#import "colors.typ": syntax-theme, brand
+#import "colors.typ": brand
 #let fonts = (
   // Official desktop OTF family, then Google Fonts' family name.
   // Missing-family warnings remain visible; fallback does not conceal missing LINE Seed.
@@ -40,7 +40,7 @@
   set heading(numbering: "1.1")
   show heading: set text(weight: weights.title)
   show raw: set text(font: self.store.code-font, weight: weights.body)
-  set raw(theme: syntax-theme(self), tab-size: 4)
+  set raw(theme: auto, tab-size: 4)
   show raw.where(block: false): it => box(fill: self.colors.surface,
     inset: (x: .18em, y: .06em), radius: 2pt, text(size: .9em, it))
   show raw.where(block: true): it => block(width: 100%, fill: self.colors.surface,
