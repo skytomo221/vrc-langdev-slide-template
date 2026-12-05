@@ -27,6 +27,14 @@
 // Physical Touying canvas: 841.89 x 473.56 pt for 16:9.
 #let sizes = (title: 38pt, section: 38pt, slide: 28pt, body: 23pt,
   code: 18pt, caption: 16pt, footer: 13pt)
+// The 10pt title gap leaves >=5pt after LINE Seed glyph descenders.
+// Vertical rhythm. Block gaps collapse using Typst's normal spacing rules.
+// Inset belongs inside code backgrounds; above/below belong outside them.
+#let spacing = (
+  slide-title-rule: 10pt, slide-rule-body: 28pt,
+  heading-above: 24pt, heading-below: 16pt,
+  code-above: 18pt, code-below: 18pt, code-inset: 12pt,
+)
 #let typography(self: none, body) = {
   set text(font: self.store.font, weight: weights.body, size: sizes.body, fill: self.colors.foreground, lang: "ja")
   set par(leading: .55em, spacing: .65em)
@@ -39,12 +47,14 @@
   show footnote.entry: set text(size: sizes.footer)
   set heading(numbering: "1.1")
   show heading: set text(weight: weights.title)
+  show heading: set block(above: spacing.heading-above, below: spacing.heading-below)
   show raw: set text(font: self.store.code-font, weight: weights.body)
   set raw(theme: auto, tab-size: 4)
   show raw.where(block: false): it => box(fill: self.colors.surface,
     inset: (x: .18em, y: .06em), radius: 2pt, text(size: .9em, it))
   show raw.where(block: true): it => block(width: 100%, fill: self.colors.surface,
-    inset: 12pt, radius: 3pt, stroke: (left: 3pt + self.colors.accent-secondary),
+    above: spacing.code-above, below: spacing.code-below,
+    inset: spacing.code-inset, radius: 3pt, stroke: (left: 3pt + self.colors.accent-secondary),
     { set text(size: sizes.code); set par(leading: .4em); it })
   body
 }

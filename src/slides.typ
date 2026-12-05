@@ -10,8 +10,8 @@
   let overlay = branding(effective)
   touying-slide(self: effective, config: config-page(foreground: overlay + effective.page.at("foreground", default: none)), repeat: repeat,
     setting: body => {
-      // Include ascenders/descenders in the body region's measured top edge.
-      set text(top-edge: "ascender")
+      // Measure the body using font edges; keep footer/indicator metrics untouched.
+      set text(top-edge: "ascender", bottom-edge: "descender")
       setting(body)
     }, composer: composer, ..bodies)
 })
