@@ -1,4 +1,4 @@
-# touying-vrc-langdev
+# vrc-langdev-slide-template
 
 VRC LangDev（言語処理系集会）の運営・LT・技術発表に使う、独立したTouyingテーマ。
 公式ロゴ、白背景、黄色い全周枠、オレンジの装飾線と円形ページインジケータを使用する。
@@ -16,14 +16,14 @@ Typstはマニフェストの最小バージョン指定だけでなくテーマ
 
 | OS | 配置先 |
 |---|---|
-| Windows | `%APPDATA%/typst/packages/local/touying-vrc-langdev/0.1.0/` |
-| macOS | `~/Library/Application Support/typst/packages/local/touying-vrc-langdev/0.1.0/` |
-| Linux | `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/touying-vrc-langdev/0.1.0/` |
+| Windows | `%APPDATA%/typst/packages/local/vrc-langdev-slide-template/0.1.0/` |
+| macOS | `~/Library/Application Support/typst/packages/local/vrc-langdev-slide-template/0.1.0/` |
+| Linux | `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/vrc-langdev-slide-template/0.1.0/` |
 
 Typst 0.15.1をPATHに設定した環境で実行する。
 
 ```sh
-typst init @local/touying-vrc-langdev:0.1.0 my-talk
+typst init @local/vrc-langdev-slide-template:0.1.0 my-talk
 cd my-talk
 typst compile main.typ
 typst watch main.typ
@@ -31,10 +31,18 @@ typst watch main.typ
 
 未公開なので `@local` を使用する。Universeへの公開は行っていない。
 
+## 旧パッケージ名からの移行
+
+旧名 `touying-vrc-langdev` を使用している場合は、上記の新しい配置先へ
+パッケージを配置し、資料のimportを
+`@local/vrc-langdev-slide-template:0.1.0` に変更する。
+バージョンは引き続き `0.1.0`。`langdev-theme` などの公開関数名は変わらない。
+旧名の互換パッケージは提供しない。
+
 ## 基本的な使用方法
 
 ```typst
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(
   config-info(title: [自作言語入門], author: [発表者],
     subtitle: [実装から学ぶ], institution: [所属], edition: [第42回]),

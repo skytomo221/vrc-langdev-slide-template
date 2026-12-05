@@ -1,5 +1,5 @@
 [package]
-name = "touying-vrc-langdev"
+name = "vrc-langdev-slide-template"
 version = "0.1.0"
 entrypoint = "lib.typ"
 compiler = "0.15.1"

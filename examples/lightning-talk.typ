@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(config-info(
   title: [小さな式評価器をつくる], subtitle: [5分で見る再帰下降パーサ],
   author: [発表者A（サンプル）], institution: [個人開発],

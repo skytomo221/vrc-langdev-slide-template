@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 
 // 発表タイトル・発表者・日付を変更してください。不要な項目は省略できます。
 #show: langdev-theme.with(

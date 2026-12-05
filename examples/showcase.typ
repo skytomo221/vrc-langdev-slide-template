@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(config-info(
   title: [言語をつくる、その先へ。], subtitle: [VRC LangDev theme showcase],
   author: [サンプル発表者], institution: [言語処理系コミュニティ],

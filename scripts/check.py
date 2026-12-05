@@ -38,7 +38,7 @@ def main():
         raise RuntimeError("Typst 0.15.1 is required: " + version)
     with tempfile.TemporaryDirectory(prefix="package-test-", dir=BUILD) as temporary:
         packages = Path(temporary) / "packages"
-        package = packages / "local/touying-vrc-langdev/0.1.0"
+        package = packages / "local/vrc-langdev-slide-template/0.1.0"
         package.mkdir(parents=True)
         # Explicit payload checks package completeness without exposing the repository root.
         for name in ("typst.toml", "lib.typ", "src", "assets", "template", "thumbnail.png"):
@@ -61,7 +61,7 @@ def main():
                 "--in", ROOT / ("tests/" + source + ".typ"), "query(<count-test>).map(it => it.value)")
             (BUILD / (name + ".json")).write_text(values, encoding="utf-8")
         project = Path(temporary) / "my-talk"
-        run("init", "init", "--package-path", packages, "@local/touying-vrc-langdev:0.1.0", project)
+        run("init", "init", "--package-path", packages, "@local/vrc-langdev-slide-template:0.1.0", project)
         assert sorted(p.name for p in project.iterdir()) == ["main.typ"], "Theme must not be copied into the new project"
         assert (project / "main.typ").read_bytes() == (ROOT / "template/main.typ").read_bytes()
         run("template", "compile", "--package-path", packages, "main.typ", BUILD / "template.pdf", cwd=project)

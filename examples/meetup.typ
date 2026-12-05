@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(config-info(
   title: [言語処理系集会], subtitle: [つくる・話す・考える],
   author: [運営チーム（サンプル）], edition: [第42回 / 架空の開催情報],

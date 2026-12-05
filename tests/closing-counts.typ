@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #let observe(self) = context [#metadata((
   current: utils.slide-counter.get().first(),
   total: utils.last-slide-counter.final().first(),

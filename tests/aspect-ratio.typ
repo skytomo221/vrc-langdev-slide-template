@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(aspect-ratio: "4-3", footer: none, slide-number: false,
   config-info(title: [4:3の発表], subtitle: none))
 #title-slide()

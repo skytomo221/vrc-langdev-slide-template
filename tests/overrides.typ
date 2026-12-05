@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #let check(self) = {
   assert.eq(self.colors.primary, rgb("F6BD80"))
   assert.eq(self.colors.background, rgb("101820"))

@@ -1,4 +1,4 @@
-#import "@local/touying-vrc-langdev:0.1.0": *
+#import "@local/vrc-langdev-slide-template:0.1.0": *
 #show: langdev-theme.with(config-info(
   title: [小さなプログラミング言語から学ぶコンパイラの設計と実装],
   subtitle: [字句解析・構文解析・型検査をつないで、自分の言語を動かすまで],
