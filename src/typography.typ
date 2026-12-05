@@ -1,8 +1,8 @@
 #import "colors.typ": brand
 #let fonts = (
-  // Official desktop OTF family, then Google Fonts' family name.
+  // Official desktop OTF is the default; select Google Fonts explicitly with font:.
   // Missing-family warnings remain visible; fallback does not conceal missing LINE Seed.
-  body: ("LINE Seed JP_OTF", "LINE Seed JP", "Noto Sans JP", "Noto Sans CJK JP", "DejaVu Sans"),
+  body: ("LINE Seed JP_OTF", "Noto Sans JP", "DejaVu Sans"),
   code: ("JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", "Noto Sans JP"),
 )
 #let weights = (display: 800, title: 700, body: 400, strong: 700, current: 800, total: 700)

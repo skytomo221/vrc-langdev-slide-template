@@ -72,7 +72,7 @@ typst watch main.typ
 ```typst
 #show: langdev-theme.with(
   aspect-ratio: "4-3",
-  font: ("LINE Seed JP_OTF", "LINE Seed JP", "Noto Sans JP"),
+  font: ("LINE Seed JP_OTF", "Noto Sans JP", "DejaVu Sans"),
   code-font: ("JetBrains Mono", "DejaVu Sans Mono"),
   footer: [VRC LangDev],
   slide-number: true,
@@ -94,12 +94,14 @@ Closingのロゴは65%でページ中央に配置する。
 
 ## フォント
 
-[LINE Seed公式配布](https://seed.line.me/)または[Google Fonts](https://fonts.google.com/specimen/LINE+Seed+JP)から
-LINE Seed JPを入手してOSへインストールする。コード用は[JetBrains Mono](https://www.jetbrains.com/lp/mono/)。
+[LINE Seed公式配布](https://seed.line.me/)から公式OTF版のLINE Seed JPを入手してOSへインストールする。コード用は[JetBrains Mono](https://www.jetbrains.com/lp/mono/)。
 フォント自体はこのパッケージに含めない。
 
-実機で確認した公式OTFのファミリー名は **LINE Seed JP_OTF**。
-Regular=400、Bold=700、ExtraBold=800。Google Fonts版の`LINE Seed JP`もフォールバック候補に含める。
+標準フォントは公式OTF版の **LINE Seed JP_OTF**。
+Regular=400、Bold=700、ExtraBold=800。デフォルトの優先順位は
+`LINE Seed JP_OTF`、`Noto Sans JP`、`DejaVu Sans`。
+[Google Fonts版](https://fonts.google.com/specimen/LINE+Seed+JP)の`LINE Seed JP`を使う場合は、
+インストールしたうえで`font: ("LINE Seed JP", "Noto Sans JP", "DejaVu Sans")`を明示的に指定する。
 `typst fonts --variants`で確認する。ないファミリーの警告は抑制しないため、
 LINE Seed指定の誤りをフォールバックで隠さず確認できる。
 ソースコードのデフォルトはJetBrains Mono Regular。
