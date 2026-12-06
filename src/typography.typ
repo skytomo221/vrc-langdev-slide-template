@@ -45,7 +45,7 @@
   show strong: it => marked-strong(it.body)
   show figure.caption: set text(size: sizes.caption, fill: self.colors.secondary)
   show footnote.entry: set text(size: sizes.footer)
-  set heading(numbering: "1.1")
+  set heading(numbering: none)
   show heading: set text(weight: weights.title)
   show heading: set block(above: spacing.heading-above, below: spacing.heading-below)
   show raw: set text(font: self.store.code-font, weight: weights.body)
