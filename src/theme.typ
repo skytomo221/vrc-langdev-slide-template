@@ -18,7 +18,7 @@
     config-store(font: font, code-font: code-font, footer: footer, slide-number: slide-number,
       indicator-margin: .01, indicator-scale: 1.25),
     config-page(..utils.page-args-from-aspect-ratio(aspect-ratio),
-      margin: (x: 42pt, top: 24pt, bottom: 116pt),
+      margin: (x: 42pt, top: 24pt, bottom: 84pt),
       fill: resolved.colors.background, background: frame(resolved),
       header: none, footer: render-footer, footer-descent: 0pt),
     config-common(slide-fn: slide, new-section-slide-fn: section-slide,
